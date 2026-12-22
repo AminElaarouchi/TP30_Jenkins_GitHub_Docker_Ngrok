@@ -34,3 +34,25 @@ Installer Ngrok depuis sa source officielle. Associer le jeton localement avec `
 Le conteneur s’exécute sous un utilisateur non privilégié et le port est lié à localhost. Ngrok expose temporairement Jenkins à Internet : garder l’authentification Jenkins active et arrêter le tunnel après le TP. Jenkins, Docker Desktop et Ngrok doivent tourner sur la machine pour vérifier le pipeline de bout en bout. Le README décrit les étapes ; le résultat d’exécution dépend de ces services locaux.
 
 La compilation locale initiale n’a pas pu télécharger le parent Spring Boot depuis Maven Central car l’accès réseau a été refusé. Le pipeline exécutera `mvn clean verify` sur l’agent Jenkins, où les dépendances doivent être accessibles.
+
+## Captures d’Exécution
+
+### 1. Tableau de bord Jenkins (`my-project`)
+![Tableau de bord Jenkins](screenshots/01_jenkins_dashboard.png)
+
+### 2. Configuration de Maven (`Manage Jenkins → Tools`)
+![Configuration Maven dans Jenkins Tools](screenshots/02_jenkins_tools_maven.png)
+
+### 3. Job Pipeline `my-project` (Build #1 — `SUCCESS`)
+![Job Pipeline my-project](screenshots/03_jenkins_job_my_project.png)
+
+### 4. Vue des Stages (`Pipeline Overview / Stages`)
+![Stages du pipeline TP 30](screenshots/04_jenkins_pipeline_stages.png)
+
+### 5. Console Output Jenkins (`BUILD SUCCESS`)
+![Console Output Jenkins TP 30](screenshots/05_jenkins_console_output.png)
+
+### 6. Application Spring Boot dans Docker (`http://localhost:8585/`)
+![Application Java TP 30 sur localhost:8585](screenshots/06_tp30_java_app_8585.png)
+
+---
