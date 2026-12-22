@@ -1,0 +1,7 @@
+services:
+  tp30-app:
+    build: .
+    image: tp30-ci-demo:local
+    container_name: tp30-ci-demo
+    ports: ["127.0.0.1:8585:8282"]
+    restart: unless-stopped
