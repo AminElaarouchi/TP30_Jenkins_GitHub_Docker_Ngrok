@@ -32,3 +32,5 @@ Installer Ngrok depuis sa source officielle. Associer le jeton localement avec `
 ## Notes de sécurité et validation
 
 Le conteneur s’exécute sous un utilisateur non privilégié et le port est lié à localhost. Ngrok expose temporairement Jenkins à Internet : garder l’authentification Jenkins active et arrêter le tunnel après le TP. Jenkins, Docker Desktop et Ngrok doivent tourner sur la machine pour vérifier le pipeline de bout en bout. Le README décrit les étapes ; le résultat d’exécution dépend de ces services locaux.
+
+La compilation locale initiale n’a pas pu télécharger le parent Spring Boot depuis Maven Central car l’accès réseau a été refusé. Le pipeline exécutera `mvn clean verify` sur l’agent Jenkins, où les dépendances doivent être accessibles.
